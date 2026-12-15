@@ -1,0 +1,12 @@
+{
+ "vision": "full",
+ "master_fp32": true,
+ "grad_ckpt": true,
+ "adapter_dim": 64,
+ "adapter_scale": 0.1,
+ "adapter_dtype": "fp32",
+ "max_vram_gb": 7.3,
+ "micro_batch": 8,
+ "vision_lr_scale": 0.1,
+ "vision_llrd": 0.0
+}

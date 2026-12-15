@@ -1,6 +1,15 @@
 # 4조 최종 모델 평가 명령어
-# 1) 이 저장소의 파일을 lightwheel_rby1_transfer 의 같은 경로에 복사한다 (vla_lab/eval_lowpass.sh, vla_lab/scripts/eval_lowpass.py, vla_lab/scripts/eval_boundary_slew.py).
-# 2) 모델을 내려받는다.
-hf download <HF_REPO_ID> --local-dir ~/vla_lab_runs/team4_final/pretrained_model
-# 3) lightwheel_rby1_transfer 폴더에서 실행한다. eval_smolvla.sh 와 같은 인자에 --alpha 0.45 만 추가.
-./vla_lab/eval_lowpass.sh --policy-path ~/vla_lab_runs/team4_final/pretrained_model --output ~/vla_lab_runs/team4_final_eval --alpha 0.45
+# 저장소: https://github.com/donghoo03/Robotics_Simulation_Assignment3_team4
+# 조교님께 확인받은 대로 eval_smolvla.sh 와 같은 인자에 --alpha 0.45 만 추가한 스크립트(vla_lab/eval_lowpass.sh)로 평가한다.
+
+# 1) 저장소와 모델(Git LFS)을 받는다.
+git lfs install
+git clone https://github.com/donghoo03/Robotics_Simulation_Assignment3_team4.git ~/team4_submission
+
+# 2) lightwheel_rby1_transfer 폴더에서, 평가 스크립트 3개를 같은 경로에 복사한다.
+cd ~/lightwheel_rby1_transfer
+cp ~/team4_submission/vla_lab/eval_lowpass.sh vla_lab/
+cp ~/team4_submission/vla_lab/scripts/eval_lowpass.py ~/team4_submission/vla_lab/scripts/eval_boundary_slew.py vla_lab/scripts/
+
+# 3) 평가한다.
+./vla_lab/eval_lowpass.sh --policy-path ~/team4_submission/pretrained_model --output ~/vla_lab_runs/team4_final_eval --alpha 0.45

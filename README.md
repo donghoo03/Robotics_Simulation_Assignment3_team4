@@ -4,7 +4,7 @@
 
 ## 최종 모델
 
-- 가중치: <HF_MODEL_LINK> (`pretrained_model` 폴더)
+- 가중치: 이 저장소의 `pretrained_model` 폴더 (Git LFS, `model.safetensors` 907 MB). 받기 전에 `git lfs install`을 한 번 실행한다.
 - 평가 결과 (공개 seed 100000 ~ 100049, task당 50판, 2번 평가): 423 / 500, 424 / 500 (평균 84.7%)
 
 | 조건 | 성공 / 500 | 평균 성공률 |
@@ -66,7 +66,11 @@ bash project3/train_V1.sh ~/vla_lab_runs/smolvla_final ~/datasets/vla_lab/merged
 ### 3. 평가
 
 ```bash
-./vla_lab/eval_lowpass.sh --policy-path <pretrained_model 폴더> --output <EVAL_DIR> --alpha 0.45
+git lfs install
+git clone https://github.com/donghoo03/Robotics_Simulation_Assignment3_team4.git ~/team4_submission
+cp ~/team4_submission/vla_lab/eval_lowpass.sh vla_lab/
+cp ~/team4_submission/vla_lab/scripts/eval_lowpass.py ~/team4_submission/vla_lab/scripts/eval_boundary_slew.py vla_lab/scripts/
+./vla_lab/eval_lowpass.sh --policy-path ~/team4_submission/pretrained_model --output ~/vla_lab_runs/team4_final_eval --alpha 0.45
 ```
 
 `eval_smolvla.sh`와 인자가 같고 `--alpha 0.45`만 추가된다. 평가 최대 VRAM 4,762 MiB.
